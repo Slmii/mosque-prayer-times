@@ -102,7 +102,7 @@ export const PrayerTimesProvider = ({ children }: PropsWithChildren) => {
 			const prayerDate = new Date(prayerTime.MiladiTarihUzunIso8601.split('T')[0]);
 
 			return (
-				prayerDate.getDay() === now.getDay() &&
+				prayerDate.getDate() === now.getDate() &&
 				prayerDate.getMonth() === now.getMonth() &&
 				prayerDate.getFullYear() === now.getFullYear()
 			);
@@ -113,7 +113,7 @@ export const PrayerTimesProvider = ({ children }: PropsWithChildren) => {
 			const prayerDate = new Date(prayerTime.MiladiTarihUzunIso8601.split('T')[0]);
 
 			return (
-				prayerDate.getDay() === tomorrow.getDay() &&
+				prayerDate.getDate() === tomorrow.getDate() &&
 				prayerDate.getMonth() === tomorrow.getMonth() &&
 				prayerDate.getFullYear() === tomorrow.getFullYear()
 			);
