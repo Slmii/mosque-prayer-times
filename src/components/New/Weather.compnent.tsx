@@ -1,6 +1,7 @@
 import Stack from '@mui/material/Stack';
 import { useQuery } from '@tanstack/react-query';
 import { getWeather } from 'lib/api/weather';
+import { fluid } from 'lib/utils/fluid';
 import Typography from '@mui/material/Typography';
 
 export const Weather = () => {
@@ -14,9 +15,9 @@ export const Weather = () => {
 		<Stack
 			borderRadius={2}
 			direction="row"
-			pr={4}
-			py={2}
-			gap={2}
+			pr={fluid(32)}
+			py={fluid(16)}
+			gap={fluid(16)}
 			alignItems="center"
 			justifyContent="center"
 			sx={{
@@ -28,9 +29,10 @@ export const Weather = () => {
 			<img
 				src={`https://openweathermap.org/img/wn/${data?.weather[0].icon}@2x.png`}
 				alt="weather"
+				style={{ width: fluid(100) }}
 				onError={e => (e.currentTarget.src = 'https://openweathermap.org/img/wn/01d.png')}
 			/>
-			<Typography variant="h1" fontWeight="bold" textTransform="capitalize">
+			<Typography variant="h1" fontSize={fluid(96)} fontWeight="bold" textTransform="capitalize">
 				{data ? Math.floor(data.main.temp) : '-'}°C
 			</Typography>
 		</Stack>

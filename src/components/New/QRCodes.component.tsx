@@ -1,5 +1,6 @@
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { fluid } from 'lib/utils/fluid';
 import QRCode from 'react-qr-code';
 
 const QR_LINKS = [
@@ -23,13 +24,13 @@ const QR_LINKS = [
 
 export const QRCodes = () => {
 	return (
-		<Stack direction="row" alignItems="center" justifyContent="center" gap={10}>
+		<Stack direction="row" alignItems="center" justifyContent="center" gap={fluid(80)}>
 			{QR_LINKS.map(qr => (
 				<Stack alignItems="center" key={qr.link}>
 					<Stack alignItems="center" bgcolor="white" p={1} borderRadius={2}>
-						<QRCode size={150} value={qr.link} viewBox={`0 0 256 256`} />
+						<QRCode value={qr.link} viewBox={`0 0 256 256`} style={{ width: fluid(212), height: 'auto' }} />
 					</Stack>
-					<Typography textAlign="center" variant="h6" mt={0.5}>
+					<Typography textAlign="center" variant="h6" fontSize={fluid(25)} mt={0.5}>
 						{qr.label}
 					</Typography>
 				</Stack>

@@ -1,8 +1,10 @@
-import { Grid, Typography } from '@mui/material';
+import Box from '@mui/material/Box';
 import Stack, { StackProps } from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import { useContext } from 'react';
 import { PrayerTimes as IPrayerTimes, PrayerTimesContext } from 'lib/context/PrayerTimes.context';
 import { useDevice } from 'lib/hooks/useDevice';
+import { fluid } from 'lib/utils/fluid';
 
 export const PrayerTimes = () => {
 	const { prayerTimes } = useContext(PrayerTimesContext);
@@ -20,14 +22,14 @@ export const PrayerTimes = () => {
 					<PrayerTime prayer="Yatsı" subPrayer="'Isjaa" time={prayerTimes.today.Yatsi} value="Yatsi" />
 				</Stack>
 			) : (
-				<Grid container spacing={4}>
+				<Box display="grid" gridTemplateColumns="repeat(3, 1fr)" gap={fluid(32)} flex={1}>
 					<PrayerTime prayer="İmsak" subPrayer="Fadjr" time={prayerTimes.today.Imsak} value="Imsak" />
 					<PrayerTime prayer="Güneş" subPrayer="Shoeroeq" time={prayerTimes.today.Gunes} value="Gunes" />
 					<PrayerTime prayer="Öğle" subPrayer="Dhoer" time={prayerTimes.today.Ogle} value="Ogle" />
 					<PrayerTime prayer="İkindi" subPrayer="'Asr" time={prayerTimes.today.Ikindi} value="Ikindi" />
 					<PrayerTime prayer="Akşam" subPrayer="Maghrib" time={prayerTimes.today.Aksam} value="Aksam" />
 					<PrayerTime prayer="Yatsı" subPrayer="'Isjaa" time={prayerTimes.today.Yatsi} value="Yatsi" />
-				</Grid>
+				</Box>
 			)}
 		</>
 	);
@@ -54,7 +56,8 @@ const PrayerTime = ({
 				direction="column"
 				alignItems="flex-start"
 				justifyContent="center"
-				p={2}
+				px={2}
+				py={{ xs: 1.5, lg: fluid(5) }}
 				bgcolor="#2C3344"
 				borderRadius={2}
 				{...props}
@@ -69,24 +72,43 @@ const PrayerTime = ({
 					...props.sx
 				}}
 			>
-				<Stack direction="row" alignItems="flex-start" justifyContent="space-between" width="100%">
-					<Stack>
-						<Typography variant="h3" fontWeight="bold" fontSize={{ xs: 32, lg: '4rem' }}>
+				<Stack
+					direction={{ xs: 'row', lg: 'column' }}
+					alignItems="center"
+					justifyContent="space-between"
+					gap={{ lg: fluid(24) }}
+					width="100%"
+				>
+					<Stack direction={{ xs: 'column', lg: 'row' }} alignItems={{ lg: 'center' }} gap={{ lg: fluid(16) }}>
+						<Typography variant="h3" fontWeight="bold" fontSize={{ xs: 32, lg: fluid(64) }} lineHeight={{ lg: 1 }}>
 							{prayer}
 						</Typography>
+						<Box
+							display={{ xs: 'none', lg: 'block' }}
+							width={fluid(14)}
+							height={fluid(14)}
+							borderRadius="50%"
+							bgcolor="currentColor"
+							sx={{ opacity: isActive ? 1 : 0.5 }}
+						/>
 						<Typography
 							variant="body1"
 							fontWeight="bold"
 							lineHeight={1}
 							sx={{
 								opacity: isActive ? 1 : 0.5,
-								fontSize: { xs: 24, lg: 44 }
+								fontSize: { xs: 24, lg: fluid(44) }
 							}}
 						>
 							{subPrayer}
 						</Typography>
 					</Stack>
-					<Typography variant="h3" fontWeight="bold" fontSize={{ xs: 32, lg: 100 }} lineHeight={1}>
+					<Typography
+						variant="h3"
+						fontWeight="bold"
+						fontSize={{ xs: 32, lg: fluid(130) }}
+						lineHeight={{ xs: 1, lg: 0.85 }}
+					>
 						{time}
 					</Typography>
 				</Stack>
@@ -98,9 +120,5 @@ const PrayerTime = ({
 		return <ComponentToRender flex={1} />;
 	}
 
-	return (
-		<Grid item xs={12} lg={4}>
-			<ComponentToRender />
-		</Grid>
-	);
+	return <ComponentToRender />;
 };

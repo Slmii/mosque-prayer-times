@@ -2,11 +2,11 @@ import Stack from '@mui/material/Stack';
 import { Clock } from 'components/New/Clock.component';
 import { RemainingTime } from 'components/New/RemainingTime.component';
 import { PrayerTimes } from 'components/New/PrayerTimes.component';
-import { Sliders } from 'components/New/Sliders.component';
 import { QRCodes } from 'components/New/QRCodes.component';
 import { Weather } from 'components/New/Weather.compnent';
 import { useDevice } from 'lib/hooks/useDevice';
 import { PrayerTimesContext } from 'lib/context/PrayerTimes.context';
+import { fluid } from 'lib/utils/fluid';
 import { useContext } from 'react';
 import Typography from '@mui/material/Typography';
 
@@ -17,12 +17,12 @@ export const New = () => {
 	return (
 		<Stack
 			sx={{
-				minHeight: '100vh',
+				minHeight: { xs: '100dvh', lg: '100vh' },
 				backgroundColor: '#0f172a',
 				color: 'white',
-				px: { xs: 2, lg: 4 },
-				py: 4,
-				gap: { xs: 2, lg: 4 }
+				px: { xs: 2, lg: fluid(32) },
+				py: { xs: 4, lg: fluid(32) },
+				gap: { xs: 2, lg: fluid(32) }
 			}}
 		>
 			{isAdhan ? (
@@ -34,7 +34,6 @@ export const New = () => {
 				<>
 					<Header />
 					<PrayerTimes />
-					{!isLgDown && <Sliders />}
 					{!isLgDown && <QRCodes />}
 				</>
 			)}

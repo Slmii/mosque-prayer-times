@@ -1,5 +1,6 @@
 import Typography from '@mui/material/Typography';
 import { useContext, useEffect, useMemo, useState } from 'react';
+import { fluid } from 'lib/utils/fluid';
 import { LOCALE } from 'lib/constants';
 import { PrayerTimesContext } from 'lib/context/PrayerTimes.context';
 import { isAfter, isBefore, isBetween } from 'lib/utils/prayer-times.utilts';
@@ -72,10 +73,10 @@ export const Clock = () => {
 
 	return (
 		<Stack alignItems="flex-end">
-			<Typography variant="h2" fontSize={35} fontWeight="bold" textTransform="capitalize" lineHeight={1}>
+			<Typography variant="h2" fontSize={fluid(35)} fontWeight="bold" textTransform="capitalize" lineHeight={1}>
 				{prayerTimes.today.HicriDate}
 			</Typography>
-			<Typography variant="h2" fontSize={50} fontWeight="bold" textTransform="capitalize" lineHeight={1}>
+			<Typography variant="h2" fontSize={fluid(50)} fontWeight="bold" textTransform="capitalize" lineHeight={1}>
 				{new Intl.DateTimeFormat(LOCALE, {
 					year: 'numeric',
 					month: 'long',
@@ -83,7 +84,7 @@ export const Clock = () => {
 					weekday: 'long'
 				}).format(new Date())}
 			</Typography>
-			<Typography variant="h1" fontSize={120} fontWeight="bold" textTransform="capitalize" lineHeight={1}>
+			<Typography variant="h1" fontSize={fluid(120)} fontWeight="bold" textTransform="capitalize" lineHeight={1}>
 				{formattedTime}
 			</Typography>
 		</Stack>

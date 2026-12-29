@@ -2,6 +2,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { isToday } from 'date-fns';
 import { useContext, useEffect, useMemo, useState } from 'react';
+import { fluid } from 'lib/utils/fluid';
 import { LOCALE } from 'lib/constants';
 import { PrayerTimesContext } from 'lib/context/PrayerTimes.context';
 import { getTodayDate, getTomorrowDate, translations } from 'lib/utils/prayer-times.utilts';
@@ -75,7 +76,7 @@ export const RemainingTime = () => {
 
 	return (
 		<Stack direction="column" alignItems={{ xs: 'center', lg: 'flex-start' }}>
-			<Typography variant="h1" fontSize={{ xs: 24, lg: 50 }} fontWeight="bold" lineHeight={1}>
+			<Typography variant="h1" fontSize={{ xs: 24, lg: fluid(50) }} fontWeight="bold" lineHeight={1}>
 				{nextPrayer ? (
 					<>
 						{nextPrayer === 'Imsak' || nextPrayer === 'Gunes'
@@ -86,7 +87,7 @@ export const RemainingTime = () => {
 			</Typography>
 			<Typography
 				variant="h1"
-				fontSize={{ xs: 80, lg: 120 }}
+				fontSize={{ xs: 80, lg: fluid(120) }}
 				fontWeight="bold"
 				textTransform="capitalize"
 				lineHeight={1}

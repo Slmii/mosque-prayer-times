@@ -3,7 +3,6 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useContext } from 'react';
 import { Appbar } from 'components/Appbar.component';
-import { Sliders } from 'components/Sliders.component';
 import { PrayerTimesContext } from 'lib/context/PrayerTimes.context';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { Layout } from 'components/Layout.component';
@@ -48,9 +47,7 @@ function App() {
 										}
 									}}
 								>
-									{!isAdhan ? (
-										<Sliders />
-									) : (
+									{isAdhan && (
 										<Stack direction="column" alignContent="center" textAlign="center" justifyContent="center">
 											<Typography variant="h1" fontWeight="bold" fontSize={200}>
 												Adhan
